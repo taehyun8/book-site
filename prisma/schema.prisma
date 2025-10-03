@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Topic {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  genre     String
+  createdAt DateTime @default(now())
+  rounds    Round[]
+}
+
+model Round {
+  id        String     @id @default(cuid())
+  roundNum  Int
+  topicId   String
+  topic     Topic      @relation(fields: [topicId], references: [id])
+  writings  Writing[]
+  winners   Writing[]  @relation("RoundWinners")
+  createdAt DateTime   @default(now())
+  status    RoundStatus @default(IN_PROGRESS)
+}
+
+model Writing {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  userId    String
+  roundId   String
+  round     Round    @relation(fields: [roundId], references: [id])
+  score     Float?
+  feedback  String?  @db.Text
+  wonRounds Round[]  @relation("RoundWinners")
+  createdAt DateTime @default(now())
+}
+
+enum RoundStatus {
+  IN_PROGRESS
+  COMPLETED
+}

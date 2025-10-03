@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0A192F;
+  --gold: #D4AF37;
+  --copper: #B87333;
+  --cream: #F5E6CA;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Gowun Batang', serif;
+}
+
+
+.serif-text {
+  font-family: 'Noto Serif KR', serif;
+}
+
+.title-text {
+  font-family: 'Gowun Batang', serif;
+  letter-spacing: 0.1em;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.copper-text {
+  color: var(--copper);
+}
+
+.wave-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 C 30 0, 70 0, 100 10 C 70 20, 30 20, 0 10' stroke='%23D4AF37' fill='none' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
