@@ -23,7 +23,7 @@ export default function Home() {
           </Link>
 
           {/* Reader Card */}
-          <Link href="/signup?role=reader" className="block">
+          <Link href="/reader-dashboard" className="block">
             <div className="bg-[#2A4A7F] p-8 rounded-2xl shadow-lg border border-[#3B5998] w-96 cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
               <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">📖</div>
               <h2 className="text-2xl font-bold text-[#FFFFFF] mb-4">이야기를 따라가는 사람</h2>
