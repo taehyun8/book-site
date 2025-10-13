@@ -39,42 +39,42 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-center text-[#FFFFFF] mb-4">장르별 이야기</h2>
           <p className="text-center text-[#FFFFFF] mb-12">다양한 장르의 이야기를 만들어보세요</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Link href="/stories/판타지" className="block">
+              <Link href="/genres/판타지" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">✨</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">판타지</h3>
                   <p className="text-[#FFFFFF] whitespace-pre-line">마법과 모험의{'\n'}세계가 펼쳐지는{'\n'}이야기</p>
                 </div>
               </Link>
-              <Link href="/stories/SF" className="block">
+              <Link href="/genres/SF" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">🚀</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">SF</h3>
                   <p className="text-[#FFFFFF] whitespace-pre-line">과학과 미래의{'\n'}가능성을 탐험하는{'\n'}이야기</p>
                 </div>
               </Link>
-              <Link href="/stories/로맨스" className="block">
+              <Link href="/genres/로맨스" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">❤️</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">로맨스</h3>
                   <p className="text-[#FFFFFF] whitespace-pre-line">사랑과 설렘,{'\n'}관계 속에서{'\n'}피어나는 감정</p>
                 </div>
               </Link>
-              <Link href="/stories/스릴러" className="block">
+              <Link href="/genres/스릴러" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">🔎</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">스릴러/추리</h3>
                   <p className="text-[#FFFFFF] whitespace-pre-line">범죄·비밀·반전의{'\n'}긴장감을 주는{'\n'}이야기</p>
                 </div>
               </Link>
-              <Link href="/stories/일상" className="block">
+              <Link href="/genres/일상" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">☕</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">일상/드라마</h3>
                   <p className="text-[#FFFFFF] whitespace-pre-line">평범한 삶 속의{'\n'}갈등·성장·따뜻한{'\n'}순간들</p>
                 </div>
               </Link>
-              <Link href="/stories/역사" className="block">
+              <Link href="/genres/역사" className="block">
                 <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                   <div className="text-4xl mb-4 transform transition-transform group-hover:scale-110">🏯</div>
                   <h3 className="text-2xl font-bold mb-3 text-[#FFFFFF]">역사/시대극</h3>

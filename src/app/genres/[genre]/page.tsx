@@ -3,12 +3,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-interface Story {
+interface Topic {
   id: string;
   title: string;
   content: string;
   genre: string;
-  author: string;
   createdAt: string;
   participants: number;
   rounds: number;
@@ -24,22 +23,48 @@ const genreInfo = {
   '역사': { emoji: '🏯', description: '시대극 이야기' }
 };
 
-export default function GenreStories({ params }: { params: { genre: string } }) {
-  const [stories, setStories] = useState<Story[]>([]);
+export default function GenreTopics({ params }: { params: { genre: string } }) {
+  const [topics, setTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [sortBy, setSortBy] = useState<'latest' | 'popular'>('latest');
 
   const genre = decodeURIComponent(params.genre);
   const genreData = genreInfo[genre as keyof typeof genreInfo];
 
+  // 주제 생성 함수
+  const generateTopic = async () => {
+    try {
+      setIsGenerating(true);
+      const response = await fetch('/api/topics', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ genre })
+      });
+      
+      if (!response.ok) {
+        throw new Error('주제 생성에 실패했습니다.');
+      }
+      
+      const newTopic = await response.json();
+      setTopics(prev => [newTopic, ...prev]);
+    } catch (error) {
+      console.error('주제 생성 중 오류:', error);
+      alert('주제 생성 중 오류가 발생했습니다.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   // 임시 데이터 (실제로는 API에서 가져올 데이터)
-  const mockStories: Story[] = [
+  const mockTopics: Topic[] = [
     {
       id: '1',
       title: '마법사의 여행',
       content: '어느 날 마법사가 나타났다. 그는 마을 사람들에게 말했다. "위험이 다가오고 있다..."',
       genre: '판타지',
-      author: '김작가',
       createdAt: '2024-10-01',
       participants: 5,
       rounds: 3,
@@ -50,7 +75,6 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
       title: '우주의 신비',
       content: '먼 우주에서 온 신호가 지구에 도달했다. 과학자들은 그 의미를 해독하려고 노력했다...',
       genre: 'SF',
-      author: '이작가',
       createdAt: '2024-09-28',
       participants: 8,
       rounds: 5,
@@ -61,53 +85,19 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
       title: '사랑의 편지',
       content: '그녀는 매일 같은 시간에 우체통을 확인했다. 오늘도 편지가 있을까...',
       genre: '로맨스',
-      author: '박작가',
       createdAt: '2024-09-25',
       participants: 4,
       rounds: 2,
       views: 892
-    },
-    {
-      id: '4',
-      title: '마법학교의 비밀',
-      content: '어둠의 마법사가 학교에 침입했다. 학생들은 위험에 처했고, 누군가가 구해야 한다...',
-      genre: '판타지',
-      author: '최작가',
-      createdAt: '2024-09-20',
-      participants: 12,
-      rounds: 7,
-      views: 3421
-    },
-    {
-      id: '5',
-      title: '시간 여행자의 일기',
-      content: '미래에서 온 여행자가 과거를 바꾸려 한다. 하지만 시간의 흐름을 바꾸는 것은 위험하다...',
-      genre: 'SF',
-      author: '정작가',
-      createdAt: '2024-09-15',
-      participants: 6,
-      rounds: 4,
-      views: 1876
-    },
-    {
-      id: '6',
-      title: '카페에서 만난 사랑',
-      content: '비 오는 날, 우연히 같은 카페에서 만난 두 사람. 운명적인 만남이 시작된다...',
-      genre: '로맨스',
-      author: '한작가',
-      createdAt: '2024-09-10',
-      participants: 3,
-      rounds: 2,
-      views: 1563
     }
   ];
 
   useEffect(() => {
-    // 장르에 맞는 이야기 필터링
-    const filteredStories = mockStories.filter(story => story.genre === genre);
+    // 장르에 맞는 주제 필터링
+    const filteredTopics = mockTopics.filter(topic => topic.genre === genre);
     
     // 정렬
-    const sortedStories = [...filteredStories].sort((a, b) => {
+    const sortedTopics = [...filteredTopics].sort((a, b) => {
       if (sortBy === 'latest') {
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       } else {
@@ -115,7 +105,7 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
       }
     });
     
-    setStories(sortedStories);
+    setTopics(sortedTopics);
     setLoading(false);
   }, [genre, sortBy]);
 
@@ -150,8 +140,23 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
       <div className="px-4 py-8">
         <div className="max-w-6xl mx-auto text-center">
           <div className="text-6xl mb-4">{genreData?.emoji}</div>
-          <h1 className="text-4xl font-bold text-white mb-4">{genre} 이야기</h1>
+          <h1 className="text-4xl font-bold text-white mb-4">{genre} 주제</h1>
           <p className="text-xl text-white mb-8">{genreData?.description}</p>
+          
+          {/* 주제 생성 버튼 */}
+          <div className="mb-8">
+            <button
+              onClick={generateTopic}
+              disabled={isGenerating}
+              className={`px-8 py-4 rounded-lg font-medium text-lg transition-all duration-300 ${
+                isGenerating
+                  ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                  : 'bg-blue-600 hover:bg-blue-700 text-white hover:scale-105'
+              }`}
+            >
+              {isGenerating ? '주제 생성 중...' : '새 주제 생성하기'}
+            </button>
+          </div>
           
           {/* 정렬 옵션 */}
           <div className="flex justify-center gap-4 mb-8">
@@ -179,30 +184,35 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
         </div>
       </div>
 
-      {/* 이야기 목록 */}
+      {/* 주제 목록 */}
       <div className="px-4 pb-8">
         <div className="max-w-6xl mx-auto">
-          {stories.length === 0 ? (
+          {topics.length === 0 ? (
             <div className="text-center py-16">
               <div className="text-6xl mb-4">📝</div>
-              <h2 className="text-2xl font-bold text-white mb-4">아직 이야기가 없어요</h2>
-              <p className="text-white mb-8">첫 번째 이야기를 시작해보세요!</p>
-              <Link
-                href="/paragraph-generator"
-                className="inline-block px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-lg"
+              <h2 className="text-2xl font-bold text-white mb-4">아직 주제가 없어요</h2>
+              <p className="text-white mb-8">첫 번째 주제를 생성해보세요!</p>
+              <button
+                onClick={generateTopic}
+                disabled={isGenerating}
+                className={`px-8 py-4 rounded-lg font-medium text-lg transition-all duration-300 ${
+                  isGenerating
+                    ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white hover:scale-105'
+                }`}
               >
-                이야기 시작하기
-              </Link>
+                {isGenerating ? '주제 생성 중...' : '주제 생성하기'}
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {stories.map((story) => (
+              {topics.map((topic) => (
                 <div
-                  key={story.id}
+                  key={topic.id}
                   className="bg-[#2A4A7F] rounded-xl p-6 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
                 >
                   <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-300">
-                    {story.title}
+                    {topic.title}
                   </h3>
                   <p className="text-white text-sm mb-4 overflow-hidden" style={{
                     display: '-webkit-box',
@@ -211,21 +221,23 @@ export default function GenreStories({ params }: { params: { genre: string } }) 
                     whiteSpace: 'normal',
                     wordBreak: 'break-word'
                   }}>
-                    {story.content}
+                    {topic.content}
                   </p>
                   <div className="flex items-center justify-between text-xs text-gray-300">
-                    <span>작성자: {story.author}</span>
-                    <span>{story.createdAt}</span>
+                    <span>장르: {topic.genre}</span>
+                    <span>{topic.createdAt}</span>
                   </div>
                   <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#3B5998]">
-                    <div className="flex items-center gap-4 text-xs text-gray-300">
-                      <span>👥 {story.participants}명 참여</span>
-                      <span>📖 {story.rounds}라운드</span>
-                      <span>👁️ {story.views.toLocaleString()}회 조회</span>
+                    <div className="flex items-center gap-3 text-xs text-gray-300">
+                      <span>👥 {topic.participants}명 참여</span>
+                      <span>👁️ {topic.views.toLocaleString()}회 조회</span>
                     </div>
-                    <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm">
-                      읽기
-                    </button>
+                    <Link
+                      href={`/stories/${topic.id}/read`}
+                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs"
+                    >
+                      시작하기
+                    </Link>
                   </div>
                 </div>
               ))}

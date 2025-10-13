@@ -313,50 +313,6 @@ export default function ReaderDashboard() {
             )}
           </section>
 
-          {/* 빠른 액션 버튼들 */}
-          <section className="text-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Link href="/stories" className="block">
-                <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="text-4xl mb-4">🔍</div>
-                  <h3 className="text-xl font-bold text-white mb-2">이야기 탐색</h3>
-                  <p className="text-white text-sm">다양한 장르의 이야기를 찾아보세요</p>
-                </div>
-              </Link>
-              
-              <Link href="/search" className="block">
-                <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="text-4xl mb-4">🔎</div>
-                  <h3 className="text-xl font-bold text-white mb-2">고급 검색</h3>
-                  <p className="text-white text-sm">키워드, 작가, 태그로 검색하세요</p>
-                </div>
-              </Link>
-              
-              <Link href="/reading-history" className="block">
-                <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="text-4xl mb-4">📚</div>
-                  <h3 className="text-xl font-bold text-white mb-2">읽기 히스토리</h3>
-                  <p className="text-white text-sm">읽었던 모든 이야기를 확인하세요</p>
-                </div>
-              </Link>
-              
-              <Link href="/following" className="block">
-                <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="text-4xl mb-4">👥</div>
-                  <h3 className="text-xl font-bold text-white mb-2">팔로우</h3>
-                  <p className="text-white text-sm">좋아하는 작가들을 팔로우하세요</p>
-                </div>
-              </Link>
-              
-              <Link href="/bookmarks" className="block">
-                <div className="bg-[#2A4A7F] rounded-xl p-8 hover:shadow-xl border border-[#3B5998] transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="text-4xl mb-4">⭐</div>
-                  <h3 className="text-xl font-bold text-white mb-2">북마크</h3>
-                  <p className="text-white text-sm">저장한 이야기들을 관리하세요</p>
-                </div>
-              </Link>
-            </div>
-          </section>
         </div>
       </div>
     </div>

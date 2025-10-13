@@ -1,27 +1,22 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { generateTopic } from '@/lib/openai';
-import prisma from '@/lib/prisma';
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   try {
-    const topic = await generateTopic();
+    const { genre } = await request.json();
+    const topic = await generateTopic(genre);
     
-    const savedTopic = await prisma.topic.create({
-      data: {
-        title: topic.title,
-        content: topic.content,
-        rounds: {
-          create: {
-            roundNum: 1,
-          }
-        }
-      },
-      include: {
-        rounds: true
-      }
+    // 임시로 데이터베이스 저장 없이 주제만 반환 (API 키만으로 테스트)
+    return NextResponse.json({
+      id: Date.now().toString(),
+      title: topic.title,
+      content: topic.content,
+      genre: genre || '일반',
+      createdAt: new Date().toISOString(),
+      participants: 0,
+      rounds: 1,
+      views: 0
     });
-
-    return NextResponse.json(savedTopic);
   } catch (error) {
     console.error('Error generating topic:', error);
     return NextResponse.json(

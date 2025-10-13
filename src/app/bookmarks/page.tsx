@@ -33,6 +33,7 @@ export default function Bookmarks() {
 
   const genres = ['판타지', 'SF', '로맨스', '스릴러', '일상', '역사'];
 
+
   // 임시 데이터
   const mockBookmarks: Bookmark[] = [
     {
@@ -171,9 +172,6 @@ export default function Bookmarks() {
     setFilteredBookmarks(filtered);
   };
 
-  const handleRemoveBookmark = (bookmarkId: string) => {
-    setBookmarks(bookmarks.filter(b => b.id !== bookmarkId));
-  };
 
   const handleUpdateNotes = (bookmarkId: string, notes: string) => {
     setBookmarks(bookmarks.map(b => 
@@ -385,12 +383,6 @@ export default function Bookmarks() {
                       </button>
                       <button className="text-gray-400 hover:text-white transition-colors text-sm">
                         📤 공유
-                      </button>
-                      <button 
-                        onClick={() => handleRemoveBookmark(bookmark.id)}
-                        className="text-red-400 hover:text-red-300 transition-colors text-sm"
-                      >
-                        🗑️ 북마크 해제
                       </button>
                     </div>
                     

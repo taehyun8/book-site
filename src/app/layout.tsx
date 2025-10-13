@@ -35,13 +35,6 @@ export default function RootLayout({
             </div>
           </nav>
           {children}
-          <footer className="border-t border-[var(--gold)]/30">
-            <div className="max-w-7xl mx-auto px-6 py-8">
-              <div className="text-center text-[var(--cream)]/70">
-                <p className="serif-text">© 2024 이어도사. All rights reserved.</p>
-              </div>
-            </div>
-          </footer>
         </Providers>
       </body>
     </html>
